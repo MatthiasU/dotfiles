@@ -10,6 +10,12 @@ dap.adapters.lldb = {
     name = "lldb"
 }
 
+dap.adapters.gdb = {
+    type = 'executable',
+    command = 'gdb',
+    args = { '--interpreter=dap', '--quiet' },
+}
+
 dap.adapters.debugpy = {
     type = 'executable',
     command = vim.fn.exepath("python3"),
@@ -39,6 +45,17 @@ dap.configurations.cpp = {
         end,
         cwd = '${workspaceFolder}',
         stopOnEntry = false,
+        args = {},
+    },
+    {
+        name = "Launch Executable (GDB)",
+        type = "gdb",
+        request = "launch",
+        program = function()
+            return vim.fn.input('Path to executable: ', vim.fn.getcwd() .. '/', 'file')
+        end,
+        cwd = '${workspaceFolder}',
+        stopAtBeginningOfMainSubprogram = false,
         args = {},
     },
 }
