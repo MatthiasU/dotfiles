@@ -17,6 +17,7 @@ vim.pack.add({
     gh("rebelot/kanagawa.nvim"),
     gh("nvim-lualine/lualine.nvim"),
     gh("ellisonleao/gruvbox.nvim"),
+    gh("folke/tokyonight.nvim"),
     -- DAP packages
     gh("nvim-neotest/nvim-nio"),
     gh("mfussenegger/nvim-dap"),

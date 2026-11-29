@@ -60,4 +60,5 @@ require("gruvbox").setup({
     transparent_mode = false,
 })
 
-vim.cmd.colorscheme('kanagawa')
+require("tokyonight").setup()
+vim.cmd.colorscheme('tokyonight')
