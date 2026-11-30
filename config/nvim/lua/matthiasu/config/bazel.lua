@@ -38,3 +38,9 @@ vim.api.nvim_create_user_command("BazelCopyTarget", copy_bazel_target_under_curs
     { desc = "Copy Bazel target under cursor" })
 
 vim.keymap.set("n", "<leader>by", copy_bazel_target_under_cursor, { desc = "Copy Bazel target under cursor" })
+
+vim.api.nvim_create_user_command("BazelFormat",
+    function()
+        vim.cmd("!buildifier %")
+    end,
+    { desc = "Copy Bazel target under cursor" })
