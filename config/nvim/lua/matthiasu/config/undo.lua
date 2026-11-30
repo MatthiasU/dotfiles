@@ -5,4 +5,4 @@ if vim.fn.isdirectory(undo_dir) == 0 then
 end
 
 vim.opt.undodir = undo_dir
-vim.opt.undofile = false
+vim.opt.undofile = true
