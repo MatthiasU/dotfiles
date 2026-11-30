@@ -60,7 +60,6 @@ vim.api.nvim_create_autocmd('LspAttach', {
         vim.keymap.set('n', 'gn', vim.lsp.buf.rename, opts)
         vim.keymap.set('n', 'gh', vim.lsp.buf.hover, opts)
         vim.keymap.set('n', 'K', vim.lsp.buf.hover, opts)
-        vim.keymap.set('n', 'gq', vim.lsp.formatexpr, opts)
         vim.keymap.set('i', '<C-s>', vim.lsp.buf.signature_help, opts)
     end,
 })
