@@ -52,13 +52,17 @@ local function copy_bazel_target_under_cursor()
     end
 end
 
+local function bazel_format_file()
+    vim.cmd("!buildifier %")
+end
+
 vim.api.nvim_create_user_command("BazelCopyTarget", copy_bazel_target_under_cursor,
     { desc = "Copy Bazel target under cursor" })
 
-vim.keymap.set("n", "<leader>by", copy_bazel_target_under_cursor, { desc = "Copy Bazel target under cursor" })
 
-vim.api.nvim_create_user_command("BazelFormat",
-    function()
-        vim.cmd("!buildifier %")
-    end,
+vim.api.nvim_create_user_command("BazelFormat", bazel_format_file,
     { desc = "Copy Bazel target under cursor" })
+
+
+vim.keymap.set("n", "<leader>by", copy_bazel_target_under_cursor, { desc = "Copy Bazel target under cursor" })
+vim.keymap.set("n", "<leader>bf", bazel_format_file, { desc = "Format Bazel file" })
