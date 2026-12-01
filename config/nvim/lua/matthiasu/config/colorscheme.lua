@@ -24,18 +24,6 @@ require('kanagawa').setup({
     }
 })
 
-vim.api.nvim_create_autocmd("ColorScheme", {
-    pattern = "*",
-    callback = function(ev)
-        if ev.match == "kanagawa-lotus" then
-            vim.o.background = 'light'
-        end
-        if ev.match == "kanagawa" or ev.match == "kanagawa-dragon" or ev.match == "kanagawa-wave" then
-            vim.o.background = 'dark'
-        end
-    end,
-})
-
 require("gruvbox").setup({
     terminal_colors = true, -- add neovim terminal colors
     undercurl = true,
