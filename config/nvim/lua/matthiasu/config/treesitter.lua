@@ -8,6 +8,7 @@ require('nvim-treesitter').install
     'cmake',
     'yaml',
     'bash',
+    'lua',
 }
 
 vim.api.nvim_create_autocmd('FileType', {
