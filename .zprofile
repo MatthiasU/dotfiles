@@ -23,4 +23,4 @@ alias g=git
 alias gc='git checkout'
 alias ga='git add -p'
 alias vimdiff='nvim -d'
-alias gah 'git stash; and git pull --rebase; and git stash pop'
+alias gah='git stash && git pull --rebase && git stash pop'
