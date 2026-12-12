@@ -6,7 +6,6 @@ require("oil").setup({
     delete_to_trash = true,
     keymaps = {
         ["<space>p"] = { "actions.preview", mode = "n" },
-        ["<C-p>"] = false,
     },
 })
 
