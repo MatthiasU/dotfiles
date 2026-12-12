@@ -15,6 +15,7 @@ export EDITOR='nvim'
 
 bindkey -v
 autoload -z edit-command-line
+export KEYTIMEOUT=1
 zle -N edit-command-line
 
 bindkey -M vicmd 'q' edit-command-line
