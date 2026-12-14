@@ -38,8 +38,6 @@ brew "texlab"
 brew "tmux"
 # Parser generator tool
 brew "tree-sitter-cli"
-# Fish-like fast/unobtrusive autosuggestions for zsh
-brew "zsh-autosuggestions"
 # Terminal interface for Antigravity agents
 cask "antigravity-cli"
 # Compact TeX distribution as alternative to the full TeX Live / MacTeX
