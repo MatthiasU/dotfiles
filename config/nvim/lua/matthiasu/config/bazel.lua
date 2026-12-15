@@ -61,8 +61,47 @@ vim.api.nvim_create_user_command("BazelCopyTarget", copy_bazel_target_under_curs
 
 
 vim.api.nvim_create_user_command("BazelFormat", bazel_format_file,
-    { desc = "Copy Bazel target under cursor" })
+    { desc = "Format Bazel file" })
+
+local function find_nearest_bazel_file()
+    if vim.bo.buftype ~= "" then return nil end
+    local current_file = vim.api.nvim_buf_get_name(0)
+    if current_file == "" then return nil end
+
+    local workspace_root = vim.fs.root(current_file, { "WORKSPACE", "WORKSPACE.bazel", "MODULE.bazel", ".git" })
+    local stop_dir = workspace_root and vim.fs.dirname(workspace_root) or nil
+
+    return vim.fs.find(
+        { "BUILD.bazel", "BUILD" },
+        { limit = 1, type = "file", path = current_file, stop = stop_dir, upward = true }
+    )[1]
+end
+
+local function open_nearest_bazel_file()
+    local bazel_file = find_nearest_bazel_file()
+    if not bazel_file then
+        vim.notify("No bazel build file found!", vim.log.levels.WARN)
+        return
+    end
+    vim.cmd.edit(bazel_file)
+end
+
+local function copy_nearest_bazel_file()
+    local build_file = find_nearest_bazel_file()
+    if not build_file then
+        vim.notify("No bazel build file found!", vim.log.levels.WARN)
+        return
+    end
+    vim.fn.setreg("+", build_file)
+    vim.notify("Copied Bazel build file: " .. build_file, vim.log.levels.INFO)
+end
+
+vim.api.nvim_create_user_command("BazelOpenNearestBazelBuildFile", open_nearest_bazel_file,
+    { desc = "Open nearest Bazel build file" })
+vim.api.nvim_create_user_command("BazelCopyNearestBazelBuildFile", copy_nearest_bazel_file,
+    { desc = "Copy nearest Bazel build file path" })
 
 
 vim.keymap.set("n", "<leader>by", copy_bazel_target_under_cursor, { desc = "Copy Bazel target under cursor" })
 vim.keymap.set("n", "<leader>bf", bazel_format_file, { desc = "Format Bazel file" })
+vim.keymap.set("n", "<leader>bo", open_nearest_bazel_file, { desc = "Go to nearest Bazel file" })
