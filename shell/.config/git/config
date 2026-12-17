@@ -1,6 +1,3 @@
-[user]
-	name = ""
-	email = ""
 [core]
 	editor = nvim
 [pull]
@@ -30,3 +27,4 @@
     ll = log --stat --decorate --source -p
     b  = branch -vv
     sl = stash list
+
