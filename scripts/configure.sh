@@ -31,7 +31,7 @@ if ! grep -Fq '# >>> dotfiles zprofile >>>' "$ZPROFILE"; then
     cat >> "$ZPROFILE" <<'EOF'
 
 # >>> dotfiles zprofile >>>
-if [[ -f "$HOME/.config/zsh/zprofile" ]]; then
+if [[ $(uname) == "Darwin" && -f "$HOME/.config/zsh/zprofile" ]]; then
     source "$HOME/.config/zsh/zprofile"
 fi
 # <<< dotfiles zprofile <<<
