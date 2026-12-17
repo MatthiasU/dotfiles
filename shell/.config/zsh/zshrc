@@ -55,13 +55,8 @@ zle-line-init() {
 }
 zle -N zle-line-init
 
-is_linux() { [[ "$(uname -s)" == "Linux" ]]; }
 is_macos() { [[ "$(uname -s)" == "Darwin" ]]; }
 
 if is_macos; then
     export PATH="/Library/Developer/CommandLineTools/usr/bin:$PATH"
-fi
-
-if is_linux; then
-    export PATH="$HOME/.local/bin:$PATH"
 fi

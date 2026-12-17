@@ -105,6 +105,17 @@ if command -v lazygit >/dev/null 2>&1; then
 else
     echo "[INSTALL] Installing latest lazygit..."
     curl -fsSL https://raw.githubusercontent.com/jesseduffield/lazygit/HEAD/install.sh | sh
+    export PATH="$HOME/.local/bin:$PATH"
     echo "[OK] Installed $(lazygit --version)"
+
+    if ! grep -qE '^[[:space:]]*export[[:space:]]+PATH=.*\.local/bin' "$HOME/.zshrc" 2>/dev/null; then
+        cat << 'EOF' >> "$HOME/.zshrc"
+        # User local binaries (e.g., lazygit)
+        export PATH="$HOME/.local/bin:$PATH"
+    EOF
+        echo "[CONFIG] Added ~/.local/bin to PATH in ~/.zshrc"
+    else
+        echo "[OK] ~/.local/bin already in ~/.zshrc"
+    fi
 fi
 
