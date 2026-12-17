@@ -20,6 +20,7 @@ check_and_queue "tmux"
 check_and_queue "unzip"
 check_and_queue "make" "build-essential"
 check_and_queue "zsh"
+check_and_queue "stow"
 
 if [[ ${#PACKAGES[@]} -gt 0 ]]; then
     sudo apt-get install -y "${PACKAGES[@]}"
@@ -101,21 +102,22 @@ echo "[OK] Installed $(tree-sitter --version)"
 
 # Install lazygit
 if command -v lazygit >/dev/null 2>&1; then
-    echo "[OK] lazygit is already installed ($(lazygit --version))."
+    echo "[OK] lazygit is already installed ($(lazygit --version | head -n 1))."
 else
     echo "[INSTALL] Installing latest lazygit..."
     curl -fsSL https://raw.githubusercontent.com/jesseduffield/lazygit/HEAD/install.sh | sh
     export PATH="$HOME/.local/bin:$PATH"
-    echo "[OK] Installed $(lazygit --version)"
-
-    if ! grep -qE '^[[:space:]]*export[[:space:]]+PATH=.*\.local/bin' "$HOME/.zshrc" 2>/dev/null; then
-        cat << 'EOF' >> "$HOME/.zshrc"
-        # User local binaries (e.g., lazygit)
-        export PATH="$HOME/.local/bin:$PATH"
-    EOF
-        echo "[CONFIG] Added ~/.local/bin to PATH in ~/.zshrc"
-    else
-        echo "[OK] ~/.local/bin already in ~/.zshrc"
-    fi
+    echo "[OK] Installed $(lazygit --version | head -n 1)"
 fi
 
+# Ensure ~/.local/bin is in ~/.zshrc
+if ! grep -qE '^[[:space:]]*export[[:space:]]+PATH=.*\.local/bin' "$HOME/.zshrc" 2>/dev/null; then
+    cat << 'EOF' >> "$HOME/.zshrc"
+
+# User local binaries (e.g., lazygit)
+export PATH="$HOME/.local/bin:$PATH"
+EOF
+    echo "[CONFIG] Added ~/.local/bin to PATH in ~/.zshrc"
+else
+    echo "[OK] ~/.local/bin already in ~/.zshrc"
+fi
