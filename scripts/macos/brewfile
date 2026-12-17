@@ -32,18 +32,17 @@ brew "python@3.14"
 brew "ripgrep"
 # Extremely fast Python linter, written in Rust
 brew "ruff"
+# Organize software neatly under a single directory tree (e.g. /usr/local)
+brew "stow"
 # Implementation of the Language Server Protocol for LaTeX
 brew "texlab"
 # Terminal multiplexer
 brew "tmux"
 # Parser generator tool
 brew "tree-sitter-cli"
-# Terminal interface for Antigravity agents
-cask "antigravity-cli"
 # Compact TeX distribution as alternative to the full TeX Live / MacTeX
 cask "basictex"
 # Narrow monospaced coding typeface with configurable character shapes
 cask "font-iosevka"
 # Terminal emulator that uses platform-native UI and GPU acceleration
 cask "ghostty"
-
