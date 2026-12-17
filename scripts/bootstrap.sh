@@ -9,13 +9,13 @@ cd dotfiles
 echo "Installing dependencies"
 
 if [[ $(uname) == "Darwin" ]]; then
-    ./macos/install.sh
+    ./scripts//macos/install.sh
 else
-    ./linux/install.sh
+    ./scripts/linux/install.sh
 fi
 
 echo "Configurre dotfiles"
-./configure.sh
+./scripts/configure.sh
 
 echo "Done"
 
