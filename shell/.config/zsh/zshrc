@@ -27,6 +27,7 @@ alias ga='git add -p'
 alias vimdiff='nvim -d'
 alias gah='git stash && git pull --rebase && git stash pop'
 alias lg="lazygit"
+alias tm="tmux"
 
 export VISUAL='nvim'
 export EDITOR='nvim'
